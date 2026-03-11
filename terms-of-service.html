@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions d'Utilisation — The Last Pulse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050508;
+      --surface: #0d0d14;
+      --border: #1e1e2e;
+      --accent: #7c3aed;
+      --accent2: #a855f7;
+      --text: #e2e2f0;
+      --muted: #6b6b8a;
+      --pulse: #c084fc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pulse ring animation */
+    .pulse-ring {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(124,58,237,0.1);
+      animation: pulseRing 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pulse-ring:nth-child(2) { animation-delay: 1s; width: 800px; height: 800px; }
+    .pulse-ring:nth-child(3) { animation-delay: 2s; width: 1000px; height: 1000px; }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.8; transform: translateX(-50%) scale(1.05); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 80px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .logo-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pulse);
+      border: 1px solid rgba(192,132,252,0.3);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--pulse) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 40px auto;
+    }
+
+    .section {
+      margin-bottom: 48px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), transparent);
+    }
+
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+    .section:nth-child(5) { animation-delay: 0.4s; }
+    .section:nth-child(6) { animation-delay: 0.5s; }
+
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--accent2);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #9090b0;
+      font-weight: 300;
+    }
+
+    .contact-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 18px;
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 3px;
+      font-size: 12px;
+      color: var(--pulse);
+      letter-spacing: 0.05em;
+    }
+
+    .contact-block::before {
+      content: '→';
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo-tag">The Last Pulse</div>
+      <h1>Conditions<br>d'Utilisation</h1>
+      <p class="subtitle">Dernière mise à jour : 11 mars 2026</p>
+      <div class="divider"></div>
+    </header>
+
+    <div class="section">
+      <div class="section-num">01 — Acceptation</div>
+      <h2>Acceptation des conditions</h2>
+      <p>En ajoutant ou en utilisant le bot Discord <strong style="color:#e2e2f0">The Last Pulse</strong> sur votre serveur, vous acceptez d'être lié par les présentes Conditions d'Utilisation. Si vous n'acceptez pas ces conditions, veuillez retirer le bot de votre serveur.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02 — Description</div>
+      <h2>Description du service</h2>
+      <p>The Last Pulse est un bot Discord conçu pour un usage personnel et communautaire. Il est fourni "tel quel", sans garantie d'aucune sorte. Le développeur se réserve le droit de modifier, suspendre ou arrêter le bot à tout moment, sans préavis.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03 — Utilisation</div>
+      <h2>Utilisation acceptable</h2>
+      <p>Vous vous engagez à ne pas utiliser The Last Pulse pour : violer les <a href="https://discord.com/terms" style="color:var(--pulse)">Conditions d'Utilisation de Discord</a>, harceler ou nuire à d'autres utilisateurs, diffuser du contenu illégal, ou tenter de compromettre la sécurité du bot ou des serveurs associés.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04 — Données</div>
+      <h2>Collecte de données</h2>
+      <p>The Last Pulse ne collecte, ne stocke, ni ne partage de données personnelles des utilisateurs. Aucune information vous concernant n'est conservée au-delà de la session active nécessaire au bon fonctionnement du bot.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05 — Responsabilité</div>
+      <h2>Limitation de responsabilité</h2>
+      <p>Le développeur de The Last Pulse ne saurait être tenu responsable des dommages directs ou indirects résultant de l'utilisation ou de l'impossibilité d'utiliser le bot. L'utilisation du bot se fait à vos propres risques.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06 — Contact</div>
+      <h2>Nous contacter</h2>
+      <p>Pour toute question relative aux présentes Conditions d'Utilisation, vous pouvez nous contacter à l'adresse suivante :</p>
+      <div class="contact-block">josuasimoes1@gmail.com</div>
+    </div>
+
+    <footer>
+      © 2026 The Last Pulse — Tous droits réservés
+    </footer>
+  </div>
+</body>
+</html>
